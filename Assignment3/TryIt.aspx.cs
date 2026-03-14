@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using System.Web.UI;
 
 namespace Assignment3
@@ -40,15 +41,24 @@ namespace Assignment3
 
             // Instantiate the service directly (same project, no proxy needed for TryIt).
             WebDownloading svc = new WebDownloading();
-            string result = svc.GetWebContent(url);
+            string rawHtml = svc.GetWebContent(url);
 
-            // Truncate very long HTML responses for display (show first 2000 characters).
-            const int MaxDisplayLength = 2000;
-            if (result.Length > MaxDisplayLength)
-                result = result.Substring(0, MaxDisplayLength) + "\n\n... [truncated – full length: " + result.Length + " chars]";
+            // Strip HTML tags so only readable plain text is passed to the analyzer.
+            string plainText = Regex.Replace(rawHtml, "<[^>]+>", " ");
+            plainText = Regex.Replace(plainText, @"\s{2,}", " ").Trim();
 
-            // HTML-encode the output to prevent XSS and preserve formatting.
-            lblWebOutput.Text = Server.HtmlEncode(result);
+            // Limit to 1500 characters to stay within OpenAI token limits.
+            const int MaxTextLength = 1500;
+            string extractedText = plainText.Length > MaxTextLength
+                ? plainText.Substring(0, MaxTextLength) + "... [truncated]"
+                : plainText;
+
+            // Display a preview in the output box.
+            lblWebOutput.Text = Server.HtmlEncode(extractedText);
+
+            // Auto-fill Service 2's input with the extracted text so the user
+            // only needs to click "Invoke AnalyzeDeal" next.
+            txtCarDetails.Text = extractedText;
         }
 
         // ── CarDealAnalyzer service handlers ─────────────────────────────────
@@ -75,6 +85,20 @@ namespace Assignment3
 
             // Display the raw JSON response.
             lblAnalyzeOutput.Text = Server.HtmlEncode(result);
+
+            // Only auto-fill Service 3 if the analysis succeeded (no error in response).
+            // If the result contains an "error" field, leave Service 3 inputs blank
+            // so the user is not able to accidentally save a failed result.
+            if (!result.TrimStart().StartsWith("{\"error\""))
+            {
+                txtSaveUrl.Text = txtWebUrl.Text.Trim();
+                txtSaveResult.Text = result;
+            }
+            else
+            {
+                txtSaveUrl.Text = string.Empty;
+                txtSaveResult.Text = string.Empty;
+            }
         }
 
         // ── DealHistory service handlers ──────────────────────────────────────
@@ -124,5 +148,6 @@ namespace Assignment3
             // Clear the fallback label since the Repeater handles all output.
             lblGetDealsOutput.Text = string.Empty;
         }
+
     }
 }

@@ -1,9 +1,10 @@
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TryIt.aspx.cs" Inherits="Assignment3.TryIt" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="TryIt.aspx.cs" Inherits="Assignment3.TryIt" ResponseEncoding="utf-8" ContentType="text/html" %>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <meta charset="utf-8" />
-    <title>Assignment 3 – TryIt Page | Craigslist Car Deal Analyzer</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Assignment 3 - TryIt Page | Craigslist Car Deal Analyzer</title>
     <style>
         /* ── General layout ─────────────────────────────────────────── */
         body {
@@ -84,7 +85,7 @@
 <body>
 <form id="form1" runat="server">
 
-    <h1>Craigslist Car Deal Analyzer – TryIt Page</h1>
+    <h1>Craigslist Car Deal Analyzer - TryIt Page</h1>
     <p>
         Developed by: <strong>Jooho Kim</strong> &nbsp;|&nbsp;
         CSE 445 Assignment 3 &nbsp;|&nbsp;
@@ -113,7 +114,7 @@
         <div class="service-meta">
             <strong>Operation:</strong>
             <code>string GetWebContent(string url)</code>
-            &nbsp;—&nbsp; Input: <code>string url</code> &nbsp;|&nbsp; Returns: <code>string</code> (raw HTML)
+            &nbsp;- Input: <code>string url</code> &nbsp;|&nbsp; Returns: <code>string</code> (raw HTML)
         </div>
 
         <!-- (D) Input text box -->
@@ -126,7 +127,7 @@
             OnClick="btnWebDownload_Click" />
 
         <!-- (F) Output display -->
-        <span class="output-label">Response:</span>
+        <span class="output-label">Response (extracted text — auto-filled into Service 2 below):</span>
         <div class="output-box">
             <asp:Label ID="lblWebOutput" runat="server" Text="(output will appear here)" />
         </div>
@@ -134,7 +135,7 @@
 
 
     <!-- ══════════════════════════════════════════════════════════════
-         SERVICE 2: CarDealAnalyzer  (RESTful – Required)
+         SERVICE 2: CarDealAnalyzer  (RESTful - Required)
          ══════════════════════════════════════════════════════════════ -->
     <div class="service-box">
         <h2>Service 2: CarDealAnalyzer <small style="font-size:0.6em;color:#888;">(RESTful)</small></h2>
@@ -156,14 +157,14 @@
         <div class="service-meta">
             <strong>Operation:</strong>
             <code>string AnalyzeDeal(string carDetails)</code>
-            &nbsp;—&nbsp; Input: <code>string carDetails</code> &nbsp;|&nbsp;
+            &nbsp;- Input: <code>string carDetails</code> &nbsp;|&nbsp;
             Returns: <code>string</code> (JSON with DealClassification, EstimatedFairPrice, Reasoning)
         </div>
 
-        <!-- (D) Input text box -->
-        <label for="txtCarDetails">Enter car listing details (price, year, mileage, condition, etc.):</label>
+        <!-- (D) Input text box — auto-filled by Service 1, but can be edited manually -->
+        <label for="txtCarDetails">Car listing details (auto-filled from Service 1, or enter manually):</label>
         <asp:TextBox ID="txtCarDetails" runat="server" TextMode="MultiLine"
-            placeholder="e.g., 2018 Toyota Camry, 85,000 miles, asking $14,500, clean title, minor scratch on bumper"
+            placeholder="Click 'Invoke GetWebContent' in Service 1 first, or enter details manually here."
             Width="96%" Rows="3" />
 
         <!-- (E) Invoke button -->
@@ -171,7 +172,7 @@
             OnClick="btnAnalyze_Click" />
 
         <!-- (F) Output display -->
-        <span class="output-label">Response (JSON):</span>
+        <span class="output-label">Response (JSON — result auto-filled into Service 3 below):</span>
         <div class="output-box">
             <asp:Label ID="lblAnalyzeOutput" runat="server" Text="(output will appear here)" />
         </div>
@@ -179,10 +180,10 @@
 
 
     <!-- ══════════════════════════════════════════════════════════════
-         SERVICE 3: DealHistory  (SOAP / WSDL – Elective)
+         SERVICE 3: DealHistory  (SOAP / WSDL - Elective)
          ══════════════════════════════════════════════════════════════ -->
     <div class="service-box">
-        <h2>Service 3: DealHistory <small style="font-size:0.6em;color:#888;">(SOAP / WSDL – Elective)</small></h2>
+        <h2>Service 3: DealHistory <small style="font-size:0.6em;color:#888;">(SOAP / WSDL - Elective)</small></h2>
 
         <!-- (A) Description -->
         <p>
@@ -204,19 +205,18 @@
         <div class="service-meta">
             <strong>Operation (Save):</strong>
             <code>bool SaveDeal(string url, string result)</code>
-            &nbsp;—&nbsp;
-            Inputs: <code>string url</code>, <code>string result</code>
+            &nbsp;- Inputs: <code>string url</code>, <code>string result</code>
             &nbsp;|&nbsp; Returns: <code>bool</code>
         </div>
 
-        <!-- (D) SaveDeal inputs -->
-        <label for="txtSaveUrl">Listing URL:</label>
+        <!-- (D) SaveDeal inputs — auto-filled from Service 1 URL and Service 2 result -->
+        <label for="txtSaveUrl">Listing URL (auto-filled from Service 1):</label>
         <asp:TextBox ID="txtSaveUrl" runat="server" TextMode="SingleLine"
-            placeholder="https://craigslist.org/..." Width="96%" />
+            placeholder="Auto-filled after Service 1 and 2 are invoked." Width="96%" />
 
-        <label for="txtSaveResult">Deal Result (e.g., Good Deal — $13,000–$17,000):</label>
+        <label for="txtSaveResult">Deal Result (auto-filled from Service 2):</label>
         <asp:TextBox ID="txtSaveResult" runat="server" TextMode="SingleLine"
-            placeholder="Good Deal — $13,000–$17,000" Width="96%" />
+            placeholder="Auto-filled after Service 2 is invoked." Width="96%" />
 
         <!-- (E) SaveDeal invoke button -->
         <asp:Button ID="btnSaveDeal" runat="server" Text="Invoke SaveDeal"
@@ -235,7 +235,7 @@
         <div class="service-meta">
             <strong>Operation (Retrieve):</strong>
             <code>List&lt;string&gt; GetDeals()</code>
-            &nbsp;—&nbsp; Input: <em>none</em> &nbsp;|&nbsp;
+            &nbsp;- Input: <em>none</em> &nbsp;|&nbsp;
             Returns: <code>List&lt;string&gt;</code> (all saved records)
         </div>
 
@@ -250,9 +250,6 @@
                 <ItemTemplate>
                     <div class="history-item"><%# Container.DataItem %></div>
                 </ItemTemplate>
-                <EmptyDataTemplate>
-                    <span style="color:#888;">(no records returned)</span>
-                </EmptyDataTemplate>
             </asp:Repeater>
             <asp:Label ID="lblGetDealsOutput" runat="server" Text="" />
         </div>
