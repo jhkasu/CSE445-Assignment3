@@ -1,0 +1,24 @@
+# Visual Studio build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# NuGet packages (restore on build, no need to commit)
+packages/
+
+# App_Data runtime files (deal history log created at runtime)
+App_Data/
+
+# Compiled output
+*.dll
+*.pdb
+*.exe
+
+# Roslyn compiler platform
+.roslynCodeAnalysisCache
+
+# OS junk
+Thumbs.db
+.DS_Store
